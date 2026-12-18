@@ -164,6 +164,11 @@ class CliTest(unittest.TestCase):
             with self.assertRaises(cli.UsageError, msg=bad):
                 cli.base_url({cli.ENV_URL: bad})
 
+    def test_a_json_null_is_printed_and_an_empty_answer_is_not(self):
+        _Handler.routes[("GET", "/api/vendors")] = (200, None)
+        code, out, _ = self.call("vendors", "list")
+        self.assertEqual((code, out.strip()), (0, "null"))
+
     def test_missing_settings(self):
         self.assertEqual(self.call("whoami", env={cli.ENV_KEY: KEY})[0], 2)
         self.assertEqual(self.call("whoami", env={cli.ENV_URL: self.url})[0], 2)

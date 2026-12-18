@@ -44,6 +44,9 @@ EXIT_API = 1
 EXIT_USAGE = 2
 
 
+EMPTY = object()  # an answer with no body
+
+
 class UsageError(Exception):
     """A call that cannot be made as given (exit 2)."""
 
@@ -111,7 +114,7 @@ def _number(value: Decimal) -> int | float:
 
 
 def request(method: str, path: str, query: Sequence[tuple[str, str]] = (), body: Any = None, environ: dict[str, str] | None = None) -> Any:
-    """One call to the API; the parsed JSON it answers (None for an empty answer)."""
+    """One call to the API; the parsed JSON it answers (EMPTY for an answer with no body)."""
     url = base_url(environ) + path
     if query:
         url += "?" + urllib.parse.urlencode(list(query))
@@ -144,7 +147,7 @@ def request(method: str, path: str, query: Sequence[tuple[str, str]] = (), body:
     if len(raw) > MAX_RESPONSE_BYTES:
         raise ApiError(f"{method} {path}: the answer is over {MAX_RESPONSE_BYTES // (1024 * 1024)} MiB")
     if not raw.strip():
-        return None
+        return EMPTY
     try:
         return json.loads(raw)
     except ValueError:
@@ -403,7 +406,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     except ApiError as err:
         print(f"bigcapital: {err}", file=sys.stderr)
         return EXIT_API
-    if result is not None:
+    if result is not EMPTY:
         if getattr(args, "compact", False):
             print(json.dumps(result, ensure_ascii=False, separators=(",", ":"), default=str))
         else:
