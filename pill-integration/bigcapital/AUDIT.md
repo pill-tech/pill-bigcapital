@@ -57,7 +57,7 @@ The stand-in served 22 pages of Bigcapital's API reference:
 - manual journals: list, details, create and publish
 - invoices, bills, customers and vendors: list, details, and create where offered
 
-Every route served Bigcapital's own response example where the page gives one. Where a page gives none, it served an object built from the schema's field examples.
+Every route served Bigcapital's own response example where the page gives one. Where a page gives none, it served an object built from the schema's field examples. Four pages document no answer body at all: vendor list and details, and invoice and bill create. For those it answered `null`.
 
 Results:
 
