@@ -36,6 +36,16 @@ Every answer is Bigcapital's own JSON (`--compact` for one line). A journal whos
 
 Exit codes: 0 done, 1 Bigcapital or the network refused, 2 the call was not valid.
 
+## Install
+
+```
+uv tool install pill-bigcapital==0.1.0
+```
+
+Releases are published from this repository's `v*` tags only, by GitHub Actions through PyPI's Trusted Publisher, after a maintainer approves each one.
+
 ## License
 
-Apache-2.0.
+Apache-2.0: see [LICENSE](LICENSE).
+
+Source: https://github.com/pill-tech/pill-bigcapital
