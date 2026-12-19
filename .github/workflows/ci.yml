@@ -22,6 +22,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          enable-cache: false
           python-version: ${{ matrix.python }}
       - name: Unit tests (standard library only)
         env:
@@ -36,6 +37,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          enable-cache: false
           python-version: "3.13"
       - run: uv build
       - name: Check the distributions
